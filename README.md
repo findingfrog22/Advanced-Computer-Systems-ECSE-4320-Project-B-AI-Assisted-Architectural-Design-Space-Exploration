@@ -58,4 +58,7 @@ for number of ROB entries: .numROBEntries
 for issue width: .issueWidth
 for L1 cache size?: couldn't find in o3 folder
 
+we are using a classic 2-level cache hierarchy:
+--> private_l1_private_l2_cache_hierarchy.py
+
 This is all temporary and just note to self
