@@ -44,6 +44,7 @@ Proposed Specifications for simulated CPU:
 - L2 cache
 - 256KiB L2 cache (8-way set associative)
 - Contains ROB (sweeps 64, 128, 256 entries)
+- Uses SE (Syscall Emulation) Mode in gem5 rather than FS (Full-System) Mode due to not needing FS. Also I don't meet the requirements for FS.
 
 Proposed workloads:
 - Matrix Multiplication (compute-intensive workload)(Primary)
