@@ -42,7 +42,7 @@ Proposed Specifications for simulated CPU:
 - 16KiB L1-I cache (we aren't using this: 1-way direct mapping)(we will use this: 8-way set associative)
 - 16KiB L1-D cache (8-way set associative)(should sweep from 16KiB, 32KiB, 64KiB)
 - L2 cache
-- 256KiB L2 cache (8-way set associative)
+- 256KiB L2 cache (4-way set associative)
 - Contains ROB (sweeps 64, 128, 256 entries)
 - Uses SE (Syscall Emulation) Mode in gem5 rather than FS (Full-System) Mode due to not needing FS. Also I don't meet the requirements for FS.
 
