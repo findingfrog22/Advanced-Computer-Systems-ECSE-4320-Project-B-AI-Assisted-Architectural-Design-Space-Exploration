@@ -26,6 +26,7 @@ Found an official guide on how to use gem5:
 - Some important points:
 - Part 1_1 and 1_2: some entry level config info
 - Part 1_3: out of order config for ROB size
+- Part 1_4: interpreting results from output files of simulation
 
 Proposed Specifications for simulated CPU:
 - ISA: x86_64
@@ -34,7 +35,7 @@ Proposed Specifications for simulated CPU:
 - 1 core @ 1GHz (no SMT)
 - 1 channel DDR3 1600MHz: 3GiB
 - L1 cache
-- 16KiB L1-I cache (1-way direct mapping)
+- 16KiB L1-I cache (we aren't using this: 1-way direct mapping)(we will use this: 8-way set associative)
 - 16KiB L1-D cache (8-way set associative)
 - L2 cache
 - 256KiB L2 cache (8-way set associative)
