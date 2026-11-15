@@ -21,4 +21,29 @@ We are sweeping these parameters, with 3 values to sweep each (27 total):
 We are benchmarking these output metrics:
 - Mainly just IPC
 
+Found an official guide on how to use gem5:
+- source: https://github.com/gem5/website/blob/stable/_pages/documentation/learning_gem5/ 
+- Some important points:
+- Part 1_1 and 1_2: some entry level config info
+- Part 1_3: out of order config for ROB size
+
+Proposed Specifications for simulated CPU:
+- ISA: x86_64
+- Out of Order (OOO or O3)
+- Maybe pipelined?
+- 1 core @ 1GHz (no SMT)
+- 1 channel DDR3 1600MHz: 3GiB
+- L1 cache
+- 16KiB L1-I cache (1-way direct mapping)
+- 16KiB L1-D cache (8-way set associative)
+- L2 cache
+- 256KiB L2 cache (8-way set associative)
+- Contains ROB
+
+Proposed workloads:
+- Matrix Multiplication (compute-intensive workload)
+- --> Max matrix size: ~10,000 x 10,000 (peaks at about 2.25GiB of RAM)
+- STREAM (memory-intensive workload)
+- --> Uniprocessor mode (probably compiled from C)
+
 This is all temporary and just note to self
