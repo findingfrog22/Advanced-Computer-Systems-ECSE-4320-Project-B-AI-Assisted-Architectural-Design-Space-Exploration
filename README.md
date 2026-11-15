@@ -52,4 +52,10 @@ Proposed workloads:
 - STREAM (memory-intensive workload)(Secondary)
 - --> Uniprocessor mode (probably compiled from C)
 
+
+we have to use base_cpu O3, the configuration file for all the knobs we need is: /home/timrota/gem5/src/cpu/o3/BaseO3CPU.py
+for number of ROB entries: .numROBEntries
+for issue width: .issueWidth
+for L1 cache size?: couldn't find in o3 folder
+
 This is all temporary and just note to self
