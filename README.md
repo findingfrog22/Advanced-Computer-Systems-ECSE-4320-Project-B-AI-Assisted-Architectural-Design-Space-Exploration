@@ -6,6 +6,11 @@ Note to self: How to use gem5:
 - What does this mean?:
 - --> This part <build/ALL/gem5.opt> is running gem5 simulator itself
 - --> This part <configs/learning_gem5/part1/simple.py> is the config file for the simulator running, we can make our own
+- --> I added a few arguments after the code i just wrote (configs/learning_gem5/projectB/components.py):
+- -----> --rob 128
+- -----> --issue 4
+- -----> --l1 64KiB
+- -----> --benchmark sfalkjdlksajflksjlka (this field doesn't really do anything right now)
 
 There are a few directories for configs and output:
 - Output and simulator general configs: ~/gem5/m5out/
@@ -14,15 +19,15 @@ There are a few directories for configs and output:
 - --> for out of order execution for ROB, we use inside the cpu directory: /o3/
 
 We are sweeping these parameters, with 3 values to sweep each (27 total):
-- ROB size (reorder buffer)(64, 128, 256 Entries)
+- ROB size (reorder buffer)(64, 128, 256 Entries)()
 - Issue width (2, 4, 8 instructions per cycle)
 - L1 cache size (16KiB, 32KiB, 64KiB)
 
 We are benchmarking these output metrics:
-- Mainly just IPC (Maximize)
+- Mainly just IPC (Maximize)(board.processor.cores.core.ipc)
 - Secondaries:
-- L1 miss rate (Minimize)
-- Total cycles (Minimize)
+- L1 miss rate (Minimize)(board.cache_hierarchy.l1d-cache-0.overallMisses::total, board.cache_hierarchy.l1d-cache-0.overallHits::total)
+- Total cycles (Minimize)(board.processor.cores.core.numCycles)
 
 Found an official guide on how to use gem5:
 - source: https://github.com/gem5/website/blob/stable/_pages/documentation/learning_gem5/ 
