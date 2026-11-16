@@ -66,4 +66,6 @@ for L1 cache size?: couldn't find in o3 folder
 we are using a classic 2-level cache hierarchy:
 --> private_l1_private_l2_cache_hierarchy.py
 
+BENCHMARK: we are currently using a pre-made matrix multiplication benchmark called "x86-matrix-multiply-run" by Bobby Bruce. It multiplies a 100x100 matrix with another 100x100 matrix, then it adds them all up. through some light testing, I found it to vary results enough to be useful for this project.
+
 This is all temporary and just note to self
