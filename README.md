@@ -70,4 +70,23 @@ BENCHMARK: we are currently using a pre-made matrix multiplication benchmark cal
 
 Note to self: The csv training data and left out config data is in your project folder in your home folder.
 
+UPDATE: data collected for training: some observations:
+- L1 cache size seems to dominate IPC (with higher L1 caches meaning higher IPC)
+- L1 cache size also dominates L1 miss rates (with higher L1 caches resulting in less L1 cache misses)
+- Issue Width has some effect on IPC, but a lower effect than L1 cache size (2-->4 had a notable increase in IPC, but 4-->8 didn't have any improvement. Suggests saturation)
+- ROB size had almost no effect on output figures at all. In many cases, increasing the ROB past 64 had slightly worse effects on everything (extremelly small difference though)
+
+As for the machine learning models we will use, I plan to use:
+- Linear Regression
+- Decision Tree Regression
+- Random Forest Regression
+
+  For weekend 11/28/26:
+  - Train the machine learning models
+  - Then compare prediction error and search efficiency against simple baselines such as random search, grid search, or interpolation
+ 
+  For weekend 12/5/26 - 12/6/26:
+  - Saturday 12/5/26: Validate AI recommended configurations with actual simulator runs. Then report prediction error, number of simulator runs saved, best-found performance, and sensitivity to training-set size.
+  - Sunday 12/6/26: Finish the report and analysis and repository for submission.
+
 This is all temporary and just note to self
