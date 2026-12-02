@@ -43,7 +43,7 @@ print("R2 (R squared): ", r2_score(test["IPC"], y_linear_prediction1));
 plt.scatter(test["IPC"], y_linear_prediction1);
 plt.xlabel("Actual IPC");
 plt.ylabel("Predicted IPC");
-plt.title("Model 1: Linear Regression: Predicted vs Actual IPC: ");
+plt.title("Figure 1. Model 1: Linear Regression: Predicted vs Actual IPC: ");
 plt.plot([test["IPC"].min(), test["IPC"].max()],[y_linear_prediction1.min(), y_linear_prediction1.max()],'r--');
 Path("figures\\").mkdir(parents=True, exist_ok=True)
 plt.savefig("figures\\Linear_Regression_IPC.png");
@@ -60,7 +60,7 @@ plt.clf();
 plt.scatter(test["L1Misses"], y_linear_prediction2);
 plt.xlabel("Actual L1 Misses");
 plt.ylabel("Predicted L1 Misses");
-plt.title("Model 1: Linear Regression: Predicted vs Actual L1 Misses: ");
+plt.title("Figure 2. Model 1: Linear Regression: Predicted vs Actual L1 Misses: ");
 plt.plot([test["L1Misses"].min(), test["L1Misses"].max()],[y_linear_prediction2.min(), y_linear_prediction2.max()],'r--');
 plt.savefig("figures\\Linear_Regression_L1.png");
 
@@ -76,7 +76,7 @@ plt.clf();
 plt.scatter(test["Cycles"], y_linear_prediction3);
 plt.xlabel("Actual Total CPU Cycles");
 plt.ylabel("Predicted Total CPU Cycles");
-plt.title("Model 1: Linear Regression: Predicted vs Actual Total CPU Cycles: ");
+plt.title("Figure 3. Model 1: Linear Regression: Predicted vs Actual Total CPU Cycles: ");
 plt.plot([test["Cycles"].min(), test["Cycles"].max()],[y_linear_prediction3.min(), y_linear_prediction3.max()],'r--');
 plt.savefig("figures\\Linear_Regression_Cycles.png");
 
@@ -101,7 +101,7 @@ plt.clf();
 plt.scatter(test["IPC"], y_tree_prediction1);
 plt.xlabel("Actual IPC");
 plt.ylabel("Predicted IPC");
-plt.title("Model 2: Decision Tree: Predicted vs Actual IPC: ");
+plt.title("Figure 4. Model 2: Decision Tree: Predicted vs Actual IPC: ");
 plt.plot([test["IPC"].min(), test["IPC"].max()],[y_tree_prediction1.min(), y_tree_prediction1.max()],'r--');
 plt.savefig("figures\\Decision_Tree_IPC.png");
 
@@ -117,7 +117,7 @@ plt.clf();
 plt.scatter(test["L1Misses"], y_tree_prediction2);
 plt.xlabel("Actual L1 Misses");
 plt.ylabel("Predicted L1 Misses");
-plt.title("Model 2: Decision Tree: Predicted vs Actual L1 Misses: ");
+plt.title("Figure 5. Model 2: Decision Tree: Predicted vs Actual L1 Misses: ");
 plt.plot([test["L1Misses"].min(), test["L1Misses"].max()],[y_tree_prediction2.min(), y_tree_prediction2.max()],'r--');
 plt.savefig("figures\\Decision_Tree_L1.png");
 
@@ -133,7 +133,7 @@ plt.clf();
 plt.scatter(test["Cycles"], y_tree_prediction3);
 plt.xlabel("Actual Total CPU Cycles");
 plt.ylabel("Predicted Total CPU Cycles");
-plt.title("Model 2: Decision Tree: Predicted vs Actual Total CPU Cycles: ");
+plt.title("Figure 6. Model 2: Decision Tree: Predicted vs Actual Total CPU Cycles: ");
 plt.plot([test["Cycles"].min(), test["Cycles"].max()],[y_tree_prediction3.min(), y_tree_prediction3.max()],'r--');
 plt.savefig("figures\\Decision_Tree_Cycles.png");
 
@@ -161,7 +161,7 @@ plt.clf();
 plt.scatter(test["IPC"], y_forest_prediction1);
 plt.xlabel("Actual IPC");
 plt.ylabel("Predicted IPC");
-plt.title("Model 3: Random Forest: Predicted vs Actual IPC: ");
+plt.title("Figure 7. Model 3: Random Forest: Predicted vs Actual IPC: ");
 plt.plot([test["IPC"].min(), test["IPC"].max()],[y_forest_prediction1.min(), y_forest_prediction1.max()],'r--');
 plt.savefig("figures\\Random_Forest_IPC.png");
 
@@ -180,7 +180,7 @@ plt.clf();
 plt.scatter(test["L1Misses"], y_forest_prediction2);
 plt.xlabel("Actual L1 Misses");
 plt.ylabel("Predicted L1 Misses");
-plt.title("Model 3: Random Forest: Predicted vs Actual L1 Misses: ");
+plt.title("Figure 8. Model 3: Random Forest: Predicted vs Actual L1 Misses: ");
 plt.plot([test["L1Misses"].min(), test["L1Misses"].max()],[y_forest_prediction2.min(), y_forest_prediction2.max()],'r--');
 plt.savefig("figures\\Random_Forest_L1.png");
 
@@ -199,7 +199,7 @@ plt.clf();
 plt.scatter(test["Cycles"], y_forest_prediction3);
 plt.xlabel("Actual Total CPU Cycles");
 plt.ylabel("Predicted Total CPU Cycles");
-plt.title("Model 3: Random Forest: Predicted vs Actual Total CPU Cycles: ");
+plt.title("Figure 9. Model 3: Random Forest: Predicted vs Actual Total CPU Cycles: ");
 plt.plot([test["Cycles"].min(), test["Cycles"].max()],[y_forest_prediction3.min(), y_forest_prediction3.max()],'r--');
 plt.savefig("figures\\Random_Forest_Cycles.png");
 
@@ -212,7 +212,24 @@ forest_model4.fit(X_train, train[["IPC", "L1Misses", "Cycles"]]); #train for all
 y_forest_prediction4 = forest_model4.predict(X_test); #predict for all 3 outputs
 print("All 3 predicted: ", y_forest_prediction4);
 
-print("\nRandom Forest Feature Importance: ");
+#tble1:
+#ROWS = ["Linear Regression", "Decision Tree", "Random Forest"];
+#COLUMNS = ["R2", "MAE", "RMSE"];
+r2 = [r2_score(test["IPC"], y_linear_prediction1), r2_score(test["IPC"], y_tree_prediction1), r2_score(test["IPC"], y_forest_prediction1), r2_score(test["L1Misses"], y_linear_prediction2), r2_score(test["L1Misses"], y_tree_prediction2), r2_score(test["L1Misses"], y_forest_prediction2), r2_score(test["Cycles"], y_linear_prediction3), r2_score(test["Cycles"], y_tree_prediction3), r2_score(test["Cycles"], y_forest_prediction3)]
+mae = [mean_absolute_error(test["IPC"], y_linear_prediction1), mean_absolute_error(test["IPC"], y_tree_prediction1), mean_absolute_error(test["IPC"], y_forest_prediction1), mean_absolute_error(test["L1Misses"], y_linear_prediction2), mean_absolute_error(test["L1Misses"], y_tree_prediction2), mean_absolute_error(test["L1Misses"], y_forest_prediction2), mean_absolute_error(test["Cycles"], y_linear_prediction3), mean_absolute_error(test["Cycles"], y_tree_prediction3), mean_absolute_error(test["Cycles"], y_forest_prediction3)]
+rmse = [np.sqrt(mean_squared_error(test["IPC"], y_linear_prediction1)), np.sqrt(mean_squared_error(test["IPC"], y_tree_prediction1)), np.sqrt(mean_squared_error(test["IPC"], y_forest_prediction1)), np.sqrt(mean_squared_error(test["L1Misses"], y_linear_prediction2)), np.sqrt(mean_squared_error(test["L1Misses"], y_tree_prediction2)), np.sqrt(mean_squared_error(test["L1Misses"], y_forest_prediction2)), np.sqrt(mean_squared_error(test["Cycles"], y_linear_prediction3)), np.sqrt(mean_squared_error(test["Cycles"], y_tree_prediction3)), np.sqrt(mean_squared_error(test["Cycles"], y_forest_prediction3))]
+diff = [((np.mean(y_linear_prediction1)-np.mean(test["IPC"]))/np.mean(test["IPC"]))*100, ((np.mean(y_tree_prediction1)-np.mean(test["IPC"]))/np.mean(test["IPC"]))*100, ((np.mean(y_forest_prediction1)-np.mean(test["IPC"]))/np.mean(test["IPC"]))*100, ((np.mean(y_linear_prediction2)-np.mean(test["L1Misses"]))/np.mean(test["L1Misses"]))*100, ((np.mean(y_tree_prediction2)-np.mean(test["L1Misses"]))/np.mean(test["L1Misses"]))*100, ((np.mean(y_forest_prediction2)-np.mean(test["L1Misses"]))/np.mean(test["L1Misses"]))*100, ((np.mean(y_linear_prediction3)-np.mean(test["Cycles"]))/np.mean(test["Cycles"]))*100, ((np.mean(y_tree_prediction3)-np.mean(test["Cycles"]))/np.mean(test["Cycles"]))*100, ((np.mean(y_forest_prediction3)-np.mean(test["Cycles"]))/np.mean(test["Cycles"]))*100]
+
+tble1 = pd.DataFrame({"R2": r2, "MAE": mae, "RMSE": rmse, "%Diff": diff}, index=["Linear Regression(IPC)", "Decision Tree(IPC)", "Random Forest(IPC)", "Linear Regression(L1Misses)", "Decision Tree(L1Misses)", "Random Forest(L1Misses)", "Linear Regression(Cycles)", "Decision Tree(Cycles)", "Random Forest(Cycles)"], dtype=object);
+print("\nTable 1: Precision & Accuracy By Model:\n", tble1, sep='');
+
+#tble2:
+#ROWS = ["Linear Regression", "Decision Tree", "Random Forest", "Simulation"];
+#COLUMNS = ["IPC", "L1Misses", "Cycles"];
+tble2 = pd.DataFrame({"IPC": [y_linear_prediction1, y_tree_prediction1, y_forest_prediction1, list(test["IPC"])], "L1Misses": [y_linear_prediction2, y_tree_prediction2, y_forest_prediction2, list(test["L1Misses"])], "Cycles": [y_linear_prediction3, y_tree_prediction3, y_forest_prediction3, list(test["Cycles"])]}, index=["Linear Regression", "Decision Tree", "Random Forest", "Simulation"], dtype=object);
+print("\nTable 2: Direct Comparison of Values by Model:\n", tble2, sep='');
+
+print("\nTable 3: Random Forest Feature Importance: ");
 for name, importance in zip(
     X_train.columns,
     forest_model4.feature_importances_
@@ -299,10 +316,10 @@ pd.set_option('display.width', None);
 pd.set_option('display.max_colwidth', None);
 
 best_ipc_comparison = pd.DataFrame({"Random Forest": highest_ipc, "Random Search(baseline1)": rand_ipc_config, "Grid Search(baseline2)": max_ipc, "%Diff Baseline1": ((highest_ipc-rand_ipc_config)/rand_ipc_config)*100.0, "%Diff Baseline2": ((highest_ipc-max_ipc)/max_ipc)*100.0}, index=["ROB", "IssueWidth", "L1Size", "IPC", "L1Misses", "Cycles"], dtype=object);
-print("Best IPC: Comparing Random Forest Model Suggestions to both baselines:\n", best_ipc_comparison, sep='');
+print("\nTable 4: Best IPC: Comparing Random Forest Model Suggestions to both baselines:\n", best_ipc_comparison, sep='');
 best_misses_comparison = pd.DataFrame({"Random Forest": lowest_l1_misses, "Random Search(baseline1)": rand_misses_config, "Grid Search(baseline2)": min_misses, "%Diff Baseline1": ((lowest_l1_misses-rand_misses_config)/rand_misses_config)*100.0, "%Diff Baseline2": ((lowest_l1_misses-min_misses)/min_misses)*100.0}, index=["ROB", "IssueWidth", "L1Size", "IPC", "L1Misses", "Cycles"], dtype=object);
-print("Lowest L1 Misses: Comparing Random Forest Model Suggestions to both baselines:\n", best_misses_comparison, sep='');
+print("\nTable 5: Lowest L1 Misses: Comparing Random Forest Model Suggestions to both baselines:\n", best_misses_comparison, sep='');
 best_cycles_comparison = pd.DataFrame({"Random Forest": lowest_cycles, "Random Search(baseline1)": rand_cycles_config, "Grid Search(baseline2)": min_cycles, "%Diff Baseline1": ((lowest_cycles-rand_cycles_config)/rand_cycles_config)*100.0, "%Diff Baseline2": ((lowest_cycles-min_cycles)/min_cycles)*100.0}, index=["ROB", "IssueWidth", "L1Size", "IPC", "L1Misses", "Cycles"], dtype=object);
-print("Lowest Total Number of CPU Cycles: Comparing Random Forest Model Suggestions to both baselines:\n", best_cycles_comparison, sep='');
+print("\nTable 6: Lowest Total Number of CPU Cycles: Comparing Random Forest Model Suggestions to both baselines:\n", best_cycles_comparison, sep='');
 
 #compare with actual runs
