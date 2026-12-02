@@ -1,0 +1,3 @@
+This is where the scatter plot figures for data get stored.
+
+Yeah, due to how close the data could be, and how few data points there were, It isn't very interesting to look at.
