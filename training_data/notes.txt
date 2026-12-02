@@ -1,0 +1,5 @@
+This is where the data collected from gem5 simulation runs go.
+
+It contains:
+- Training_data.csv : 27 configurations with results. The ML models are trained off of this data
+- Held_Out_Configurations.csv : 12 configurations that are different from the training data file. This is what we will compare ML results to along with comparing to baselines
