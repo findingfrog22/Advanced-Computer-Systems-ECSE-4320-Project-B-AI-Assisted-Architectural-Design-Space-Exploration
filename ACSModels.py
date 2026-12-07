@@ -235,6 +235,27 @@ for name, importance in zip(
     forest_model4.feature_importances_
 ):
     print(name, importance);
+    
+print("\nTable 3.1: Random Forest Feature Importance (IPC): ");
+for name, importance in zip(
+    X_train.columns,
+    forest_model1.feature_importances_
+):
+    print(name, importance);
+    
+print("\nTable 3.2: Random Forest Feature Importance (L1 Misses): ");
+for name, importance in zip(
+    X_train.columns,
+    forest_model2.feature_importances_
+):
+    print(name, importance);
+    
+print("\nTable 3.3: Random Forest Feature Importance (Cycles): ");
+for name, importance in zip(
+    X_train.columns,
+    forest_model3.feature_importances_
+):
+    print(name, importance);
 
 print("\nMachine Learning search predictions vs baseline search algorithms:");
 #tree model?
